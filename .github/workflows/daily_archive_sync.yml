@@ -6,15 +6,19 @@ on:
       days_back:
         description: 'За сколько прошлых закрытых дней проверить архивы'
         required: false
-        default: '3'
+        default: '5'
   schedule:
-    # Запуск каждый день в 06:00 UTC (когда вчерашний день закрыт и выложен на Binance)
+    # Запуск каждый день в 08:00 и 16:00 UTC (когда закрытый день выложен на Binance)
     - cron: '0 8,16 * * *'
+
+concurrency:
+  group: daily-archive-sync-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -33,6 +37,9 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO_ID: ${{ secrets.HF_REPO_ID }}
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+          HF_HUB_ETAG_TIMEOUT: "60"
+          HF_HUB_DOWNLOAD_TIMEOUT: "180"
           SYMBOL: "ADAUSDT"
-          DAYS_BACK: ${{ github.event.inputs.days_back || '3' }}
+          DAYS_BACK: ${{ github.event.inputs.days_back || '5' }}
         run: python sync_daily_archive.py
