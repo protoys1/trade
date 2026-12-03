@@ -37,7 +37,7 @@ jobs:
           HF_REPO_ID: ${{ secrets.HF_REPO_ID }}
           SYMBOL: "adausdt"
           RUN_SECONDS: "3300"    # 55 минут работы
-          FLUSH_SECONDS: "600"   # Сброс на HF каждые 10 минут
+          FLUSH_SECONDS: "300"   # Сброс на HF каждые 10 минут
         run: python stream_to_hf.py
 
       - name: Handover to next 55m shift (Self-Restart)
