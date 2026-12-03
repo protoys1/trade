@@ -30,7 +30,7 @@ HF_REPO_ID = os.getenv("HF_REPO_ID", "movielogline/trade")
 
 # Короткие 55-минутные смены — не ловят обрыв эфемерных VM GitHub Actions
 RUN_DURATION_SEC = int(os.getenv("RUN_SECONDS", 3300))     # 55 минут = 3300 сек
-FLUSH_INTERVAL_SEC = int(os.getenv("FLUSH_SECONDS", 600))  # Сброс каждые 10 минут
+FLUSH_INTERVAL_SEC = int(os.getenv("FLUSH_SECONDS", 300))  # Сброс каждые 5 минут
 MAX_BUFFER_TICKS = 50_000
 
 STAGE_DIR = "hf_stage"
