@@ -235,10 +235,11 @@ async def run_streamer():
                 if flush_task is None or flush_task.done():
                     if flush_task is not None and flush_task.exception():
                         print(f"[!] Фоновая ошибка сброса: {flush_task.exception()}")
-                    s_batch = spot_buffer
-                    f_batch = fut_buffer
-                    spot_buffer = []
-                    fut_buffer = []
+                    # Копируем и очищаем ССЫЛКИ НА МЕСТЕ (.clear), не пересоздавая список!
+                    s_batch = spot_buffer[:]
+                    f_batch = fut_buffer[:]
+                    spot_buffer.clear()
+                    fut_buffer.clear()
                     last_flush = now
                     flush_task = asyncio.create_task(flush_in_background(s_batch, f_batch))
     finally:
@@ -249,7 +250,9 @@ async def run_streamer():
             await flush_task
         if spot_buffer or fut_buffer:
             print("[Shutdown] Сброс финального хвоста тиков перед завершением...")
-            await asyncio.to_thread(flush_to_huggingface, spot_buffer, fut_buffer, api)
+            await asyncio.to_thread(flush_to_huggingface, spot_buffer[:], fut_buffer[:], api)
+            spot_buffer.clear()
+            fut_buffer.clear()
         print("[✓] Смена завершена штатно.")
 
 
