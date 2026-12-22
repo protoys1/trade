@@ -13,7 +13,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # --- КОНФИГУРАЦИЯ ---
 SYMBOL = os.getenv("SYMBOL", "ADAUSDT").upper()
-DAYS_BACK = int(os.getenv("DAYS_BACK", 5))  # Глубина проверки закрытых дней
+DAYS_BACK = int(os.getenv("DAYS_BACK", 15))  # Глубина проверки закрытых дней
 MAX_RETRIES = int(os.getenv("MAX_RETRIES", 5))
 
 HF_TOKEN = os.getenv("HF_TOKEN")
